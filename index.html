@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>라면생각</title>
+  <meta name="description" content="세계의 기이한 라면을 자취방으로. 초코 라면부터 새파란 국물 라면까지, 라면생각.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <!-- ===== 머리말 ===== -->
+  <header class="header">
+    <div class="wrap header-row">
+      <a class="logo" href="#/"><img src="img/logo.svg" alt="라면생각 홈" width="434" height="118"></a>
+
+      <form class="search" id="search-form" role="search">
+        <label class="sr-only" for="search-input">라면 검색</label>
+        <input id="search-input" type="search" placeholder="초코, 파란 국물, 귀뚜라미" autocomplete="off">
+        <button type="submit">검색</button>
+      </form>
+
+      <div class="user-links">
+        <span id="user-area"></span>
+        <a href="#/cart">장바구니 <b class="cart-count" id="cart-count">0</b></a>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="상품 분류">
+      <ul class="wrap" id="nav-list"></ul>
+    </nav>
+  </header>
+
+  <!-- ===== 본문: 주소(#/...)에 따라 아래 section 중 하나만 보입니다 ===== -->
+  <main id="main" tabindex="-1">
+
+    <!-- 홈 -->
+    <section class="view" id="view-home" hidden>
+      <h1 class="sr-only">라면생각, 세계의 기이한 라면을 파는 가게</h1>
+
+      <div class="slider" id="slider" role="group" aria-label="추천 라면 사진">
+        <article class="slide is-on" style="--bg:#A8200A; --fg:#FFD24A">
+          <img src="img/slide-1.svg" alt="양은냄비에서 젓가락으로 라면을 들어 올리는 모습" width="1600" height="720">
+          <div class="slide-text">
+            <h2>평범한 라면은<br>편의점에 있어요</h2>
+            <p>세계의 기이한 라면, 냄비 하나면 됩니다.</p>
+            <a class="btn btn-noodle" href="#/products">라면 전체 보기</a>
+          </div>
+        </article>
+        <article class="slide" style="--bg:#FFD24A; --fg:#7E1505">
+          <img src="img/slide-2.svg" alt="새파란 국물에 달걀과 어묵이 올라간 라면" width="1600" height="720">
+          <div class="slide-text">
+            <h2>국물은 파란데<br>맛은 닭육수예요</h2>
+            <p>눈은 의심하고 입은 납득하는 새파란 국물 라면.</p>
+            <a class="btn btn-soup" href="#/product/5">새파란 국물 라면 보기</a>
+          </div>
+        </article>
+        <article class="slide" style="--bg:#2F6B3C; --fg:#FFE04A">
+          <img src="img/slide-3.svg" alt="파인애플 반 통을 그릇 삼아 담은 라면" width="1600" height="720">
+          <div class="slide-text">
+            <h2>파인애플 반 통이<br>오늘의 그릇</h2>
+            <p>설거지가 줄어드는 과일 라면 두 가지.</p>
+            <a class="btn btn-noodle" href="#/products?cat=과일">과일 라면 보기</a>
+          </div>
+        </article>
+        <article class="slide" style="--bg:#3A1208; --fg:#FFD24A">
+          <img src="img/slide-4.svg" alt="귀뚜라미가 올라앉은 빨간 그릇의 라면" width="1600" height="720">
+          <div class="slide-text">
+            <h2>고기 고명 대신<br>귀뚜라미 한 줌</h2>
+            <p>혼자 먹기 아까운 라면. 친구 앞에서 끓이세요.</p>
+            <a class="btn btn-noodle" href="#/product/7">귀뚜라미 라면 보기</a>
+          </div>
+        </article>
+        <div class="slider-ctrl">
+          <div class="dots" id="slider-dots"></div>
+          <button type="button" class="pause" id="slider-pause">멈춤</button>
+        </div>
+      </div>
+
+      <div class="wrap block">
+        <div class="block-head">
+          <h2>가장 기이한 네 봉지</h2>
+          <a href="#/products">전체 보기</a>
+        </div>
+        <ul class="grid" id="home-products"></ul>
+      </div>
+
+      <div class="board-band">
+        <div class="wrap board">
+          <h2>오늘의 차림표</h2>
+          <ul id="home-categories"></ul>
+        </div>
+      </div>
+
+      <div class="wrap block">
+        <div class="block-head">
+          <h2>많이 끓일수록 더 쌓입니다</h2>
+        </div>
+        <p class="lead" id="home-grade-lead"></p>
+        <ol class="grades" id="home-grades"></ol>
+      </div>
+    </section>
+
+    <!-- 상품 목록 · 검색 · 분류 -->
+    <section class="view wrap" id="view-products" hidden>
+      <h1 id="products-title">라면 전체</h1>
+      <div class="filters">
+        <div class="chips" id="category-chips" role="group" aria-label="분류 필터"></div>
+        <label class="sort">정렬
+          <select id="sort-select">
+            <option value="basic">기본 순서</option>
+            <option value="weird">기이한 순서</option>
+            <option value="low">낮은 가격 순서</option>
+            <option value="high">높은 가격 순서</option>
+          </select>
+        </label>
+      </div>
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+      <ul class="grid" id="product-list"></ul>
+      <div class="empty" id="product-empty" hidden></div>
+    </section>
+
+    <!-- 상품 상세 -->
+    <section class="view wrap" id="view-detail" hidden></section>
+
+    <!-- 장바구니 -->
+    <section class="view wrap" id="view-cart" hidden>
+      <h1>장바구니</h1>
+      <div id="cart-body"></div>
+    </section>
+
+    <!-- 체험 결제 -->
+    <section class="view wrap" id="view-checkout" hidden>
+      <h1>체험 결제</h1>
+      <p class="notice">연습용 결제입니다. 돈은 나가지 않고 라면도 배송되지 않으며, 주문 내역만 남습니다.</p>
+      <div class="two-col">
+        <form id="checkout-form" class="form" novalidate>
+          <label for="co-name">받는 분</label>
+          <input id="co-name" name="name" maxlength="20" autocomplete="name">
+          <label for="co-phone">연락처</label>
+          <input id="co-phone" name="phone" type="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="tel">
+          <label for="co-address">주소</label>
+          <input id="co-address" name="address" maxlength="80" placeholder="동, 호수까지" autocomplete="street-address">
+          <label for="co-memo">받는 방법</label>
+          <select id="co-memo" name="memo">
+            <option>문 앞에 놓아 주세요</option>
+            <option>공동현관 택배함에 넣어 주세요</option>
+            <option>편의점에서 찾을게요</option>
+          </select>
+          <label for="co-point">포인트 사용</label>
+          <div class="input-row">
+            <input id="co-point" name="point" type="number" inputmode="numeric" min="0" step="1" value="0">
+            <button type="button" class="btn btn-line" id="co-point-all">모두 사용</button>
+          </div>
+          <p class="hint" id="co-point-hint"></p>
+          <p class="error" id="checkout-error" role="alert"></p>
+          <button class="btn btn-soup btn-wide" type="submit" id="checkout-submit">체험 결제하기</button>
+        </form>
+        <aside class="receipt" id="checkout-summary" aria-label="주문 요약"></aside>
+      </div>
+    </section>
+
+    <!-- 주문 완료 · 주문 상세 -->
+    <section class="view wrap" id="view-order" hidden></section>
+
+    <!-- 로그인 -->
+    <section class="view wrap narrow" id="view-login" hidden>
+      <h1>로그인</h1>
+      <p class="notice" id="login-notice" hidden></p>
+      <form id="login-form" class="form" novalidate>
+        <label for="li-email">이메일</label>
+        <input id="li-email" name="email" type="email" autocomplete="username">
+        <label for="li-pw">비밀번호</label>
+        <input id="li-pw" name="password" type="password" autocomplete="current-password">
+        <p class="error" id="login-error" role="alert"></p>
+        <button class="btn btn-soup btn-wide" type="submit">로그인</button>
+      </form>
+      <p class="switch">처음 오셨나요? <a href="#/signup">회원가입하고 3,000P 받기</a></p>
+    </section>
+
+    <!-- 회원가입 -->
+    <section class="view wrap narrow" id="view-signup" hidden>
+      <h1>회원가입</h1>
+      <p class="notice">연습용 쇼핑몰이라 회원 정보는 지금 쓰는 브라우저에만 저장됩니다. 다른 곳에서 쓰는 비밀번호는 넣지 마세요.</p>
+      <form id="signup-form" class="form" novalidate>
+        <label for="su-name">이름</label>
+        <input id="su-name" name="name" maxlength="20" autocomplete="name">
+        <label for="su-email">이메일</label>
+        <input id="su-email" name="email" type="email" maxlength="60" autocomplete="username">
+        <label for="su-pw">비밀번호 (8자 이상)</label>
+        <input id="su-pw" name="password" type="password" autocomplete="new-password">
+        <label for="su-pw2">비밀번호 한 번 더</label>
+        <input id="su-pw2" name="password2" type="password" autocomplete="new-password">
+        <p class="error" id="signup-error" role="alert"></p>
+        <button class="btn btn-soup btn-wide" type="submit">가입하고 3,000P 받기</button>
+      </form>
+      <p class="switch">이미 회원이신가요? <a href="#/login">로그인</a></p>
+    </section>
+
+    <!-- 마이페이지 -->
+    <section class="view wrap" id="view-mypage" hidden></section>
+
+    <!-- 없는 주소 -->
+    <section class="view wrap" id="view-notfound" hidden>
+      <h1>없는 페이지예요</h1>
+      <div class="empty">
+        <p>주소가 바뀌었거나 상품이 내려갔습니다.</p>
+        <a class="btn btn-soup" href="#/products">라면 전체 보기</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 꼬리말 ===== -->
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <img src="img/logo-footer.svg" alt="라면생각" width="434" height="118">
+      <p>세계의 기이한 라면을 자취방으로.<br>교육용으로 만든 쇼핑몰이라 실제 판매와 배송은 하지 않습니다.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
